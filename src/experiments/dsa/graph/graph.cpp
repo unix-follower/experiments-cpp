@@ -1,12 +1,17 @@
 #include "graph.hpp"
 
 namespace dsa::graph {
-void addEdge(std::vector<std::vector<std::pair<int, double>>>* adjacencyListGraph,
-             int from,
-             int to,
-             double weight)
+void addDirectedEdge(std::vector<std::vector<std::pair<int, double>>>* adjacencyListGraph,
+                     int from,
+                     int to,
+                     double weight)
 {
     (*adjacencyListGraph)[from].push_back(std::make_pair(to, weight));
+}
+
+void addDirectedEdge(std::vector<std::vector<size_t>>& adjacencyListGraph, size_t from, size_t to)
+{
+    adjacencyListGraph[from].push_back(to);
 }
 
 void addUndirectedBidirectionalEdge(std::vector<std::vector<size_t>>* adjacencyListGraph,

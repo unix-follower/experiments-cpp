@@ -34,10 +34,12 @@ template <typename T> class Graph {
     }
 };
 
-void addEdge(std::vector<std::vector<std::pair<int, double>>>* adjacencyListGraph,
-             int from,
-             int to,
-             double weight);
+void addDirectedEdge(std::vector<std::vector<std::pair<int, double>>>* adjacencyListGraph,
+                     int from,
+                     int to,
+                     double weight);
+
+void addDirectedEdge(std::vector<std::vector<size_t>>& adjacencyListGraph, size_t from, size_t to);
 
 /**
  * @param adjacencyListGraph an undirected graph
