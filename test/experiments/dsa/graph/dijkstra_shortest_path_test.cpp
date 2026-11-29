@@ -14,10 +14,10 @@ auto createGraph()
      * |      \ |
      * 3        2
      */
-    dsa::graph::addEdge(&adjacencyListGraph, 0, 1, 1);
-    dsa::graph::addEdge(&adjacencyListGraph, 3, 0, 2);
-    dsa::graph::addEdge(&adjacencyListGraph, 1, 2, 2);
-    dsa::graph::addEdge(&adjacencyListGraph, 0, 2, 5);
+    dsa::graph::addDirectedEdge(&adjacencyListGraph, 0, 1, 1);
+    dsa::graph::addDirectedEdge(&adjacencyListGraph, 3, 0, 2);
+    dsa::graph::addDirectedEdge(&adjacencyListGraph, 1, 2, 2);
+    dsa::graph::addDirectedEdge(&adjacencyListGraph, 0, 2, 5);
     return adjacencyListGraph;
 }
 } // namespace
@@ -26,7 +26,7 @@ TEST(DijkstraShortestPathTest, distanceToSingleNode)
 {
     // given
     std::vector adjacencyListGraph(1, std::vector<std::pair<int, double>>());
-    dsa::graph::addEdge(&adjacencyListGraph, 0, 0, 0);
+    dsa::graph::addDirectedEdge(&adjacencyListGraph, 0, 0, 0);
     const int startVertex = 0;
     const int targetVertex = 0;
     // when
@@ -39,8 +39,8 @@ TEST(DijkstraShortestPathTest, twoNodesDirectEdge)
 {
     // given
     std::vector adjacencyListGraph(2, std::vector<std::pair<int, double>>());
-    dsa::graph::addEdge(&adjacencyListGraph, 0, 0, 0);
-    dsa::graph::addEdge(&adjacencyListGraph, 0, 1, 5);
+    dsa::graph::addDirectedEdge(&adjacencyListGraph, 0, 0, 0);
+    dsa::graph::addDirectedEdge(&adjacencyListGraph, 0, 1, 5);
     const int startVertex = 0;
     const int targetVertex = 1;
     // when
@@ -90,15 +90,15 @@ TEST(DijkstraShortestPathTest, takeShortestPathBetweenEqWeightedEdgesOf4)
      * |  /     |      |
      * 3 --(1)- 4 -----
      */
-    dsa::graph::addEdge(&adjacencyListGraph, 0, 1, 4);
-    dsa::graph::addEdge(&adjacencyListGraph, 0, 2, 2);
-    dsa::graph::addEdge(&adjacencyListGraph, 1, 2, 2);
-    dsa::graph::addEdge(&adjacencyListGraph, 2, 1, 1);
-    dsa::graph::addEdge(&adjacencyListGraph, 1, 3, 2);
-    dsa::graph::addEdge(&adjacencyListGraph, 2, 4, 4);
-    dsa::graph::addEdge(&adjacencyListGraph, 4, 3, 1);
-    dsa::graph::addEdge(&adjacencyListGraph, 1, 4, 3);
-    dsa::graph::addEdge(&adjacencyListGraph, 2, 3, 4);
+    dsa::graph::addDirectedEdge(&adjacencyListGraph, 0, 1, 4);
+    dsa::graph::addDirectedEdge(&adjacencyListGraph, 0, 2, 2);
+    dsa::graph::addDirectedEdge(&adjacencyListGraph, 1, 2, 2);
+    dsa::graph::addDirectedEdge(&adjacencyListGraph, 2, 1, 1);
+    dsa::graph::addDirectedEdge(&adjacencyListGraph, 1, 3, 2);
+    dsa::graph::addDirectedEdge(&adjacencyListGraph, 2, 4, 4);
+    dsa::graph::addDirectedEdge(&adjacencyListGraph, 4, 3, 1);
+    dsa::graph::addDirectedEdge(&adjacencyListGraph, 1, 4, 3);
+    dsa::graph::addDirectedEdge(&adjacencyListGraph, 2, 3, 4);
 
     const int startVertex = 0;
     const int targetVertex = 4;

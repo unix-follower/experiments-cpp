@@ -50,4 +50,6 @@ template <typename T> std::vector<int> topologicalSort(const Graph<T>& adjacency
 
     return topologicalOrder;
 }
+
+std::vector<size_t> topologicalOrderKahn(std::vector<std::vector<size_t>>& acyclicGraph);
 } // namespace dsa::graph
